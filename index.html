@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Connect 4</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="nebula">
+    <div class="bg-layer bg-layer-1" aria-hidden="true"></div>
+    <div class="bg-layer bg-layer-2" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <main class="app">
+      <header class="header">
+        <h1>Neon Connect 4</h1>
+        <p id="subtitle">Challenge the computer, tune difficulty, and own the board.</p>
+      </header>
+
+      <section class="panel">
+        <div class="status-wrap">
+          <p id="status" class="status">Your turn</p>
+          <button id="new-game" class="btn">New Game</button>
+        </div>
+
+        <div class="controls-grid">
+          <div id="ai-controls" class="controls">
+            <label for="difficulty">AI Difficulty</label>
+            <input id="difficulty" type="range" min="1" max="10" value="5" />
+            <div class="difficulty-meta">
+              <span id="difficulty-value">5</span>
+              <span id="difficulty-label">Skilled</span>
+            </div>
+          </div>
+
+          <div class="controls side-controls">
+            <label for="theme">Background Theme</label>
+            <select id="theme" class="select">
+              <option value="nebula">Nebula</option>
+              <option value="sunset">Sunset</option>
+              <option value="arcade">Arcade</option>
+            </select>
+            <button id="sound-toggle" class="btn secondary" aria-pressed="true">
+              Sound: On
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="game-wrap" aria-label="Connect 4 board">
+        <div id="board" class="board"></div>
+      </section>
+
+      <section class="legend">
+        <span><i class="dot player"></i><span id="legend-player-one">Player 1</span></span>
+        <span><i class="dot ai"></i><span id="legend-player-two">Computer</span></span>
+      </section>
+
+      <section id="mode-screen" class="mode-screen">
+        <div class="mode-card">
+          <h2>Choose game mode</h2>
+          <p>Play against the AI or challenge a friend on the same board.</p>
+          <div class="mode-actions">
+            <button id="mode-ai" class="btn">Play vs AI</button>
+            <button id="mode-pvp" class="btn secondary">2 Players</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
